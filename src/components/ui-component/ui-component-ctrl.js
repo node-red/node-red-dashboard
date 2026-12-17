@@ -166,6 +166,11 @@ angular.module('ui').controller('uiComponentController', ['$scope', 'UiEvents', 
                         var mxw = (Math.round((me.item.max + me.item.step)*10000)/10000).toString().length * 9.5;
                         me.item.minWidth = (mnw > mxw ? mnw : mxw); //+ fl;
                         var promise = null;
+                        // The typed value is only committed (limited to min/max and sent) when the box
+                        // loses focus or Enter is pressed, so that a value can be typed in more than one keystroke
+                        me.keydown = function(evt) {
+                            if (evt.which === 13 || evt.keyCode === 13) { evt.target.blur(); }
+                        }
                         me.newValue = function() {
                             //me.item.value = parseFloat(me.item.value);
                             if (isNaN(parseFloat(me.item.value))) { return; }
